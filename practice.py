@@ -95,6 +95,7 @@ def f_index(number_ls, low, high):
 arr_ = [0, 11, 12, 23, 27, 28, 56, 57, 69]
 arr = [68, 57, 56, 28, 27, 23, 12, 11, 0]
 
+
 def bubble_sort_implement(arr_):
     n = len(arr_)
     for i in range(n - 1, 0, -1):
@@ -111,6 +112,3 @@ def bubble_sort_implement(arr_):
         print("Swapped Time:", cnt)
 
     return arr_
-
-
-print(bubble_sort_implement(arr_))
