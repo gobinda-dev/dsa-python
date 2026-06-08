@@ -1,0 +1,116 @@
+# selection sort
+number_ls = [4, 3, 6, 5, 45, 2, 0, 1]
+
+
+def selection_sort(number_ls):
+    n = len(number_ls)
+    for i in range(n - 1):
+        min_index = i
+        for j in range(i, n - 1):
+            if number_ls[min_index] > number_ls[j + 1]:
+                min_index = j + 1
+
+        number_ls[i], number_ls[min_index] = number_ls[min_index], number_ls[i]
+    return number_ls
+
+
+def bubble_sort(number_ls):
+    n = len(number_ls)
+
+    for i in range(n - 1, 0, -1):
+        for j in range(0, i):
+            if number_ls[j] > number_ls[j + 1]:
+                number_ls[j], number_ls[j + 1] = number_ls[j + 1], number_ls[j]
+    return number_ls
+
+
+def insertion_sort(number_ls):
+    n = len(number_ls)
+    for i in range(n):
+        j = i
+        while number_ls[j - 1] > number_ls[j] and j > 0:
+            number_ls[j - 1], number_ls[j] = number_ls[j], number_ls[j - 1]
+            j -= 1
+
+
+def merge_sort(number_ls, low, high):
+    if low >= high:
+        return
+    mid = (low + high) // 2
+    merge_sort(number_ls, low, mid)
+    merge_sort(number_ls, mid + 1, high)
+    merge(number_ls, low, mid, high)
+
+
+def merge(number_ls, low, mid, high):
+    temp = []
+    left = low
+    right = mid + 1
+    while left <= mid and right <= high:
+        if number_ls[left] <= number_ls[right]:
+            temp.append(number_ls[left])
+            left += 1
+        else:
+            temp.append(number_ls[right])
+            right += 1
+    while left <= mid:
+        temp.append(number_ls[left])
+        left += 1
+    while right <= high:
+        temp.append(number_ls[right])
+        right += 1
+
+    for i in range(low, high + 1):
+        number_ls[i] = temp[i - low]
+
+
+def quick_sort(number_ls, low, high):
+    cnt = 0
+    if low < high:
+        partition = f_index(number_ls, low, high)
+        quick_sort(number_ls, low, partition - 1)
+        quick_sort(number_ls, partition + 1, high)
+
+    return cnt
+
+
+def f_index(number_ls, low, high):
+    pivot = number_ls[low]
+    i = low
+    j = high
+    while i < j:
+        while i <= high - 1 and number_ls[i] <= pivot:
+            i += 1
+
+        while j >= low + 1 and number_ls[j] > pivot:
+            j -= 1
+
+        if i < j:
+            number_ls[j], number_ls[i] = number_ls[i], number_ls[j]
+    number_ls[low], number_ls[j] = number_ls[j], number_ls[low]
+    return j
+
+
+# arr_ = [56, 54, 57, 69, 23, 24, 28, 11, 2, 0]
+arr_ = [0, 11, 12, 23, 27, 28, 56, 57, 69]
+arr = [68, 57, 56, 28, 27, 23, 12, 11, 0]
+
+def bubble_sort_implement(arr_):
+    n = len(arr_)
+    for i in range(n - 1, 0, -1):
+        cnt = 0
+        swapped = False
+
+        for j in range(0, i):
+            if arr_[j] > arr_[j + 1]:
+                arr_[j], arr_[j + 1] = arr_[j + 1], arr_[j]
+                swapped = True
+
+        if not swapped:
+            break
+        print("Swapped Time:", cnt)
+
+    return arr_
+
+
+print(bubble_sort_implement(arr_))
