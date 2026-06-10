@@ -91,9 +91,9 @@ def f_index(number_ls, low, high):
     return j
 
 
-# arr_ = [56, 54, 57, 69, 23, 24, 28, 11, 2, 0]
+# arr_ = [12, 23, 11, 0, 4, 6, 34, 8, 56, 69]
 arr_ = [0, 11, 12, 23, 27, 28, 56, 57, 69]
-arr = [68, 57, 56, 28, 27, 23, 12, 11, 0]
+# arr_ = [68, 57, 56, 2, 27, 23, 12, 11, 0]
 
 
 def bubble_sort_implement(arr_):
@@ -112,3 +112,59 @@ def bubble_sort_implement(arr_):
         print("Swapped Time:", cnt)
 
     return arr_
+
+
+def selection_sort_implement(arr_):
+    n = len(arr_)
+    for i in range(0, n - 1):
+        min_index = i
+        for j in range(i + 1, n):
+            if arr_[j] < arr_[min_index]:
+                min_index = j
+        # swapping current with the minimum value
+        arr_[i], arr_[min_index] = arr_[min_index], arr_[i]
+    return arr_
+
+
+# print(selection_sort_implement(arr_))
+
+
+# optimized bubble sort:
+def bubble_sort_implement1(arr_):
+    n = len(arr_)
+    print("The list is :", arr_)
+    for i in range(n - 1, 0, -1):
+        swapped = False
+        print("for i:", i)
+        for j in range(0, i):
+            print("At j:", j)
+            if arr_[j] > arr_[j + 1]:
+                print(f"Swapping occurs between :{arr_[j]} and {arr_[j + 1]}")
+                arr_[j], arr_[j + 1] = arr_[j + 1], arr_[j]
+                swapped = True
+                print(arr_)
+        if not swapped:
+            break
+        print()
+        print()
+    return arr_
+
+
+arr_ = [12, 23, 11, 0, 4, 6, 34, 8, 56, 69]
+
+
+def insertion_sort_(arr_):
+    for i in range(1, len(arr_)):
+        key = arr_[i]  # assigning value to be placed in correct order as key
+        j = i - 1
+        while j >= 0 and arr_[j] > key:
+            arr_[j + 1] = arr_[j]  # shifting the elements to the right that are greater
+            j -= 1  # than the key
+        # Now the condition become false as the element that j is pointing
+        # is less than the key so the key must be placed just after it
+        # ie j+1 will be the correct position of the key
+        arr_[j + 1] = key  # place the key in the correct position
+    return arr_
+
+
+print(insertion_sort_(arr_))

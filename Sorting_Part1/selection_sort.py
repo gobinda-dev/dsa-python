@@ -51,7 +51,30 @@ def bubble_sort(list_):
     return list_
 
 
-# print(bubble_sort(list_))
+# Description of Insertion Sort
+"""
+Time complexity of Insertion sort:
+ for the best case: O(n) and 
+ for the worst case and worst case: O(n^2)
+
+Space complexity of Insertion sort: O(1) for all cases
+
+.  Why the Time Complexity of Insertion sort for best case is O(n)?
+-> Because when the array is already  sorted like [1,2,3,4,5,7] then
+   for each element  the while loop condition ie arr[j]> key become 
+   False imediately so only the outer loop runs for the n-1 times 
+   due to which TC is O(n)
+
+This is why Insertion Sort  is used inside the TimSort for the small/nearly sorted array
+Python's sorted() also uses similar property
+
+   
+
+
+
+
+
+"""
 
 
 def insertion_sort(list_):
