@@ -92,7 +92,7 @@ def f_index(number_ls, low, high):
 
 
 # arr_ = [12, 23, 11, 0, 4, 6, 34, 8, 56, 69]
-arr_ = [0, 11, 12, 23, 27, 28, 56, 57, 69]
+# arr_ = [0, 11, 12, 23, 27, 28, 56, 57, 69]
 # arr_ = [68, 57, 56, 2, 27, 23, 12, 11, 0]
 
 
@@ -167,4 +167,67 @@ def insertion_sort_(arr_):
     return arr_
 
 
-print(insertion_sort_(arr_))
+def merge_sort1_(arr_, low, high):
+    if low >= high:
+        return
+    mid = (low + high) // 2
+    merge_sort(arr_, low, mid)
+    merge_sort(arr_, mid + 1, high)
+    merge_arr(arr_, low, mid, high)
+    return arr_
+
+
+def merge_arr(arr_, low, mid, high):
+    temp = []
+    left = low
+    right = mid + 1
+    while left <= mid and right <= high:
+        if arr_[left] <= arr_[right]:
+            temp.append(arr_[left])
+            left += 1
+        else:
+            temp.append(arr_[right])
+            right += 1
+    while left <= mid:
+        temp.append(arr_[left])
+        left += 1
+
+    while right <= high:
+        temp.append(arr_[right])
+        right += 1
+
+    for i in range(low, high + 1):
+        arr_[i] = temp[i - low]
+
+
+# Time Complexity : O(nlog(n)) # since we are dividing the array n-1 times and  dividing into two so ,
+# Space Complexity : O(n)  # since we are using the temporary array
+def quick_sort(arr_, low, high):
+    if low < high:
+        partition = find_index(arr_, low, high)
+        quick_sort(arr_, low, partition - 1)
+        quick_sort(arr_, partition + 1, high)
+    return arr_
+
+
+def find_index(arr_, low, high):
+    pivot_ = arr_[low]
+    i = low
+    j = high
+
+    while i < j:
+        while i <= high - 1 and arr_[i] <= pivot_:
+            i += 1
+
+        while j >= low + 1 and arr_[j] > pivot_:
+            j -= 1
+
+        if i < j:
+            arr_[i], arr_[j] = arr_[j], arr_[i]
+    arr_[low], arr_[j] = arr_[j], arr_[low]
+    return j
+
+
+arr = [12, 23, 11, 0, 4, 6, 34, 8, 56, 69]
+
+print(quick_sort(arr, 0, 9))
