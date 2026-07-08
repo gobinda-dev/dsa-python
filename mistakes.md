@@ -40,18 +40,20 @@ WINDOW first
 
 ## 
 **Link:** 
-**Difficulty:**
-**Topic:** 
-**What I tried:**
-**Why it failed:**
-**Correct approach:**
+**Difficulty:** Practice or Revision 
+**Topic:**  Sorting Techniques
+**What I tried:** I tried the selection sort and implemented correctly But for other sorting techniques I took the hint 
+**Why it failed:** I failed as I lacked practice and intuituion and I didn't implemented correctly 
+                   
+**Correct approach:** To understand the intuition and implementing on paper first and then writing the code 
+                       And while coding try to find the best possible relationship between i and j 
 
-**My mistake:** 
+**My mistake:**   Instead of implementing in the paper I tried coding.
 
-**Never-again rule:** 
+**Never-again rule:**  Always have intuition and implement in the paper
 
-**Reattempt date:** 
-**Reattempt result:**
+**Reattempt date:**  10/07/2026
+**Reattempt result:** 
 
 
 

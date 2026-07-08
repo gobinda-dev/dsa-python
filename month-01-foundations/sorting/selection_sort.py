@@ -43,7 +43,7 @@ selection_sort(list_)
 
 def bubble_sort(list_):
     n = len(list_)
-    for i in range(n - 1, 1, -1):
+    for i in range(n - 1, 0, -1):
         for j in range(0, i):
             if list_[j] > list_[j + 1]:
                 # swap
