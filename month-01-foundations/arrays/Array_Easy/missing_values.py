@@ -20,25 +20,27 @@ def missing_val(arr, N):
 
 
 print(missing_val(arr, N))
+
+
 # Better Solution:(Hashing approach )
-
-# arr = [1, 2, 3, 4, 6, 7, 8]
-# N = 8
-# hash = []
-# for i in range(N):
-#     hash.append(0)
-
-# for i in range(N - 1):
-#     if arr[i] == i + 1:
-#         hash[i] = 1
-# if arr[-1] == N:
-#     hash[-1] = 1
-# for i in range(N):
-#     if hash[i] == 0:
-#         missing_value = i
-# print(missing_value)
+# TC : O(2N)
+# SC : O(N)
 
 
+arr = [1, 2, 3, 4, 5, 6, 7]
+N = 8
+hash = [0] * N
+for i in range(N - 1):  # i-> 0,1,2,3,4...,N-2
+    hash[arr[i] - 1] = 1
+
+for i in range(N):
+    if hash[i] == 0:
+        missing_number = i + 1
+print(missing_number)
+
+
+# -----------------------------------------------------------------------------------------------------------------------------------
+# _____________________________________________________________________________________________________________________________
 # Optimal Solution
 
 # Sum approach
@@ -71,3 +73,25 @@ XOR_1 = XOR_1 ^ N
 
 missing = XOR_1 ^ XOR_2
 print(missing)
+
+
+
+
+
+
+
+
+# BRUTE
+# "For every number, search the array."
+#         ↓
+# O(N²), O(1)
+
+# BETTER — HASHING
+# "Record which numbers exist."
+#         ↓
+# O(N), O(N)
+
+# OPTIMAL — SUM / XOR
+# "Can I mathematically cancel the numbers?"
+#         ↓
+# O(N), O(1)
