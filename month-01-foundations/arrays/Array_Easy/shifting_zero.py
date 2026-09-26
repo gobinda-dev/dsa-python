@@ -1,6 +1,6 @@
 # Shifting zeros to the end
 
-arr = [5, 4, 1, 0, 0, 0, 3, 0, 0, 4, 0, 67, 0]
+arr = [0, 4, 0, 5, 8, 0, 0, 0, 3, 0, 0, 4, 0, 67, 0]
 
 # Brute Force
 
@@ -28,17 +28,18 @@ print(arr)
 # TC : O(x) + O(n-x) ~~ O(n)
 # SP : O(1)
 
+
 def optimal_shift_zeros(arr, n):
     j = -1
     for i in range(n):
         if arr[i] == 0:
             j = i
             break
-
-    for i in range(j + 1, n):
-        if arr[i] == 0:
-            arr[i], arr[j] = arr[j], arr[i]
-        j += 1
+    if j != -1:
+        for i in range(j + 1, n):
+            if arr[i] != 0:
+                arr[i], arr[j] = arr[j], arr[i]
+                j += 1
     return arr
 
 
