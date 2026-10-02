@@ -3,20 +3,20 @@
 # SC : O(n1 + n2)
 
 
-arr1 = [1, 1, 2, 3, 3, 45, 56, 67]
-arr2 = [2, 45, 66, 76, 79, 90]
-union = []
-n1 = len(arr1)
-for i in range(n1):
-    if arr1[i] not in union:
-        union.append(arr1[i])
+# arr1 = [1, 1, 2, 3, 3, 45, 56, 67]
+# arr2 = [2, 45, 66, 76, 79, 90]
+# union = {}
+# n1 = len(arr1)
+# for i in range(n1):
+#     if arr1[i] not in union:
+#         union[arr1[i]] = i
 
-n2 = len(arr2)
-for i in range(n2):
-    if arr2[i] not in union:
-        union.append(arr2[i])
-union.sort()
-# print(union)
+# n2 = len(arr2)
+# for i in range(n2):
+#     if arr2[i] not in union:
+#         union[arr2[i]] = n1 + i
+# union.keys().sort()
+# print(union.keys())
 
 
 # Optimal (Two Pointer approach)
