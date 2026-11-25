@@ -3,7 +3,7 @@ list_ = [23, 34, 23, 124, 121, 22, 56, 11, 0]
 
 def selection_sort(list_):
     n = len(list_)
-    for i in range(0, n - 1):  # till second last index
+    for i in range(n - 1):  # till second last index
         # Selecting the current position to swap with the minimum:
         # set current index as the minimum
         min_ = i

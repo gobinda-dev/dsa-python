@@ -29,7 +29,7 @@ def merge(arr_list, low, mid, high):
 
     for i in range(low, high + 1):
         arr_list[i] = temp[i - low]
-
+    return arr_list
 
 list_ = [2, 4, 3, 2, 34, 4, 23, 5, 6]
 n = len(list_)
